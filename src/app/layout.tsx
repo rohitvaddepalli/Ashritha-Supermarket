@@ -42,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-[#FFFAEF] text-[#192E25] antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
