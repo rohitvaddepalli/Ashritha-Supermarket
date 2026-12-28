@@ -169,6 +169,42 @@ h4,
   padding-inline: 0.08em;
 }
 
+/* GPU-composited warm skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #efe5cf;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 239, 0) 0%,
+    rgba(255, 250, 239, 0.62) 50%,
+    rgba(255, 250, 239, 0) 100%
+  );
+  animation: skeleton-shimmer 1.35s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.skeleton-fade {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -199,6 +235,15 @@ h4,
   .reveal-block {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+
+  .skeleton::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .skeleton-fade {
     transition: none !important;
   }
 

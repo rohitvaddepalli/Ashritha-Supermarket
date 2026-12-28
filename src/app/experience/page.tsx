@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/SkeletonImage';
 import Link from 'next/link';
 import { ArrowRight, LayoutGrid, Sparkles, Sun } from 'lucide-react';
 import { Container } from '@/components/Container';
@@ -59,7 +59,7 @@ export default function ExperiencePage() {
 
             <div className="lg:col-span-7">
               <div className="image-frame relative aspect-[16/10] w-full rounded-[2rem] shadow-[0_24px_56px_-30px_rgba(25,46,37,0.24)]">
-                <Image
+                <SkeletonImage
                   src={EXPERIENCE_HERO.imageSrc}
                   alt={EXPERIENCE_HERO.imageAlt}
                   fill

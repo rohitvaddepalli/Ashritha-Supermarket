@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,17 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
+const COMPRESSIBLE_EXTS = new Set([
+  '.html',
+  '.css',
+  '.js',
+  '.mjs',
+  '.json',
+  '.svg',
+  '.txt',
+  '.xml',
+]);
+
 function safeResolve(urlPath) {
   const cleanPath = decodeURIComponent(urlPath.split('?')[0] ?? '/');
   const normalized = path.normalize(cleanPath).replace(/^(\.\.(\/|\\|$))+/, '');
@@ -36,10 +48,52 @@ function safeResolve(urlPath) {
   return candidate;
 }
 
-function sendFile(res, filePath, statusCode = 200) {
+function getCacheControl(filePath, ext) {
+  const relative = path.relative(OUT_DIR, filePath).replace(/\\/g, '/');
+  if (relative.startsWith('_next/static/')) {
+    return 'public, max-age=31536000, immutable';
+  }
+  if (relative.startsWith('images/') || ext === '.woff2' || ext === '.woff' || ext === '.svg') {
+    return 'public, max-age=604800, stale-while-revalidate=86400';
+  }
+  if (ext === '.html' || ext === '.txt') {
+    return 'public, max-age=0, must-revalidate';
+  }
+  return 'public, max-age=3600';
+}
+
+function sendFile(req, res, filePath, statusCode = 200) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
-  res.writeHead(statusCode, { 'Content-Type': contentType });
+  const stat = fs.statSync(filePath);
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+
+  const headers = {
+    'Content-Type': contentType,
+    'Cache-Control': getCacheControl(filePath, ext),
+    ETag: etag,
+    Vary: 'Accept-Encoding',
+  };
+
+  if (statusCode === 200 && req.headers['if-none-match'] === etag) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+
+  const acceptEncoding = String(req.headers['accept-encoding'] ?? '');
+  const shouldCompress =
+    COMPRESSIBLE_EXTS.has(ext) && stat.size > 512 && /\bgzip\b/i.test(acceptEncoding);
+
+  if (shouldCompress) {
+    headers['Content-Encoding'] = 'gzip';
+    res.writeHead(statusCode, headers);
+    fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+    return;
+  }
+
+  headers['Content-Length'] = String(stat.size);
+  res.writeHead(statusCode, headers);
   fs.createReadStream(filePath).pipe(res);
 }
 
@@ -53,25 +107,25 @@ const server = http.createServer((req, res) => {
   }
 
   if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
-    sendFile(res, resolved, 200);
+    sendFile(req, res, resolved, 200);
     return;
   }
 
   const indexInDir = path.join(resolved, 'index.html');
   if (fs.existsSync(indexInDir) && fs.statSync(indexInDir).isFile()) {
-    sendFile(res, indexInDir, 200);
+    sendFile(req, res, indexInDir, 200);
     return;
   }
 
   const htmlFile = `${resolved}.html`;
   if (fs.existsSync(htmlFile) && fs.statSync(htmlFile).isFile()) {
-    sendFile(res, htmlFile, 200);
+    sendFile(req, res, htmlFile, 200);
     return;
   }
 
   const notFoundPath = path.join(OUT_DIR, '404.html');
   if (fs.existsSync(notFoundPath)) {
-    sendFile(res, notFoundPath, 404);
+    sendFile(req, res, notFoundPath, 404);
     return;
   }
 

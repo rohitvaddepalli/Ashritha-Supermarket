@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/SkeletonImage';
 import type { KitchenStory } from '@/data/site';
 
 interface StoryCardProps {
@@ -15,7 +15,7 @@ export function StoryCard({ story }: StoryCardProps) {
   return (
     <article className="group surface-card surface-card-interactive flex h-full flex-col overflow-hidden rounded-[1.85rem]">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F0DF]">
-        <Image
+        <SkeletonImage
           src={story.imageSrc}
           alt={story.imageAlt}
           fill

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/SkeletonImage';
 import Link from 'next/link';
 import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
 import { Container } from '@/components/Container';
@@ -89,7 +89,7 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <div className="image-frame relative aspect-[16/10] w-full rounded-[2rem] shadow-[0_28px_60px_-32px_rgba(25,46,37,0.28)]">
-                  <Image
+                  <SkeletonImage
                     src={HOME_HERO.imageSrc}
                     alt={HOME_HERO.imageAlt}
                     fill
@@ -242,7 +242,7 @@ export default function HomePage() {
             <div className="surface-card overflow-hidden rounded-[2.25rem]">
               <div className="grid items-center lg:grid-cols-12">
                 <div className="relative aspect-[4/3] w-full bg-[#F7F0DF] lg:col-span-6 lg:aspect-auto lg:min-h-[420px]">
-                  <Image
+                  <SkeletonImage
                     src={SEASONAL_HIGHLIGHT.imageSrc}
                     alt={SEASONAL_HIGHLIGHT.imageAlt}
                     fill

@@ -16,7 +16,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Fresh aromatic herbs and citrus favourites',
       'Seasonal fruit selections in calm open displays',
     ],
-    imageSrc: '/images/dept-produce.jpg',
+    imageSrc: '/images/dept-produce.webp',
     imageAlt:
       'Fresh leafy spinach, ripe red tomatoes, yellow peppers, golden mangoes, and carrots arranged on a warm cream stone surface.',
     accent: 'leaf',
@@ -36,7 +36,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Split dals and comforting lentil staples',
       'Whole legumes and traditional pantry grains',
     ],
-    imageSrc: '/images/dept-rice-pulses.jpg',
+    imageSrc: '/images/dept-rice-pulses.webp',
     imageAlt:
       'White basmati rice, yellow toor dal, orange masoor dal, chickpeas, and green moong arranged in matte cream ceramic bowls.',
     accent: 'mango',
@@ -56,7 +56,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Creamy yogurt and curd varieties',
       'Paneer and butter for home recipes',
     ],
-    imageSrc: '/images/dept-dairy.jpg',
+    imageSrc: '/images/dept-dairy.webp',
     imageAlt:
       'Fresh milk in a clear glass carafe, thick yogurt in a stoneware bowl, pale paneer cubes, and golden butter on cream ceramic.',
     accent: 'leaf',
@@ -76,7 +76,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Whole spices, seeds, and aromatic pods',
       'Essential seasonings for daily tempering',
     ],
-    imageSrc: '/images/dept-cooking.jpg',
+    imageSrc: '/images/dept-cooking.webp',
     imageAlt:
       'Golden cooking oil in a glass cruet beside small brass and cream bowls filled with turmeric, cardamom, mustard seeds, and dried red chillies.',
     accent: 'tomato',
@@ -96,7 +96,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Roasted peanuts and lightly spiced mixtures',
       'Everyday tea-time companions for households',
     ],
-    imageSrc: '/images/dept-snacks.jpg',
+    imageSrc: '/images/dept-snacks.webp',
     imageAlt:
       'Traditional savoury snacks including golden murukku, banana chips, roasted peanuts, and spiced mixture in cream stoneware bowls.',
     accent: 'mango',
@@ -116,7 +116,7 @@ export const DEPARTMENTS: readonly Department[] = [
       'Practical laundry and linen care',
       'Tidy everyday household tools and brushes',
     ],
-    imageSrc: '/images/dept-home-care.jpg',
+    imageSrc: '/images/dept-home-care.webp',
     imageAlt:
       'Unbranded amber glass bottle, folded ivory and sage waffle towels, beechwood scrub brush, bar soap, and eucalyptus sprig on cream tile.',
     accent: 'leaf',

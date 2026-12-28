@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/SkeletonImage';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/Container';
@@ -65,8 +65,8 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <div className="image-frame relative aspect-[16/10] w-full rounded-[2rem]">
-                <Image
-                  src="/images/experience-aisles.jpg"
+                <SkeletonImage
+                  src="/images/experience-aisles.webp"
                   alt="Airy sunlit interior of a modern neighbourhood grocery store with light timber shelving and warm terrazzo flooring."
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

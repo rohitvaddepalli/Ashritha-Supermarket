@@ -5,7 +5,7 @@ export const EXPERIENCE_HERO = {
   headline: 'Thoughtfully calm, warmly familiar.',
   description:
     'We envision every visit to Ashritha Supermarket as an unhurried part of the week — bright aisles, clear departments, and gentle inspiration drawn from everyday home cooking.',
-  imageSrc: '/images/experience-aisles.jpg',
+  imageSrc: '/images/experience-aisles.webp',
   imageAlt:
     'Wide sunlit interior of a modern neighbourhood grocery store with light timber shelving, pale cream terrazzo floor, and subtle forest-green accents.',
 } as const;
@@ -43,7 +43,7 @@ export const KITCHEN_STORIES: readonly KitchenStory[] = [
     story:
       'In countless kitchens, tomato pappu marks the heart of a comforting weekday meal. Soft lentils gently simmered with ripe red tomatoes and finished with sizzling mustard seeds, garlic, and crisp curry leaves bring together simplicity and quiet richness — a dish celebrated for how effortlessly familiar staples come together.',
     moodNote: 'Celebrated in our Produce, Rice and pulses, and Cooking essentials departments.',
-    imageSrc: '/images/story-tomato-pappu.jpg',
+    imageSrc: '/images/story-tomato-pappu.webp',
     imageAlt:
       'Warm bowl of South Indian tomato pappu garnished with crisp curry leaves and a brushed brass spoon on cream linen.',
     accent: 'tomato',
@@ -56,7 +56,7 @@ export const KITCHEN_STORIES: readonly KitchenStory[] = [
     story:
       'Few everyday dishes capture morning sunshine like lemon rice. Fluffy grains brightened with turmeric, fresh lemon, roasted peanuts, and fragrant curry leaves feel equally at home packed for a busy afternoon or served simply beside crisp snacks at the dining table.',
     moodNote: 'Inspired by everyday staples across Rice and pulses, Produce, and Cooking essentials.',
-    imageSrc: '/images/story-lemon-rice.jpg',
+    imageSrc: '/images/story-lemon-rice.webp',
     imageAlt:
       'Golden South Indian lemon rice speckled with roasted peanuts and curry leaves beside a fresh lemon wedge in a cream ceramic bowl.',
     accent: 'mango',
@@ -69,7 +69,7 @@ export const KITCHEN_STORIES: readonly KitchenStory[] = [
     story:
       'Soft, savoury, and gently aromatic, vegetable upma turns humble pantry favourites into a soothing start to the day. Coloured with sweet peas, bright carrots, and roasted cashews, it reflects the unhurried hospitality at the centre of our neighbourhood supermarket story.',
     moodNote: 'Rooted in fresh vegetables, pantry grains, and gentle morning spices.',
-    imageSrc: '/images/story-vegetable-upma.jpg',
+    imageSrc: '/images/story-vegetable-upma.webp',
     imageAlt:
       'Steaming ceramic bowl of wholesome vegetable upma with green peas, diced carrots, roasted cashews, and fragrant curry leaves.',
     accent: 'leaf',

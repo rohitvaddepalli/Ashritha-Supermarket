@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/SkeletonImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Department } from '@/data/site';
@@ -30,7 +30,7 @@ export function DepartmentCard({
         <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
           <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
             <div className="image-frame relative aspect-[4/3] w-full">
-              <Image
+              <SkeletonImage
                 src={department.imageSrc}
                 alt={department.imageAlt}
                 fill
@@ -86,7 +86,7 @@ export function DepartmentCard({
       className="group surface-card surface-card-interactive flex h-full flex-col overflow-hidden rounded-[1.75rem]"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F0DF]">
-        <Image
+        <SkeletonImage
           src={department.imageSrc}
           alt={department.imageAlt}
           fill
@@ -94,7 +94,7 @@ export function DepartmentCard({
           className="image-zoom object-cover"
         />
         <span
-          className={`absolute left-4 top-4 inline-flex items-center rounded-full px-3 py-1 font-display text-xs font-extrabold tracking-[0.1em] shadow-sm ${ACCENT_MAP[department.accent]}`}
+          className={`absolute left-4 top-4 z-10 inline-flex items-center rounded-full px-3 py-1 font-display text-xs font-extrabold tracking-[0.1em] shadow-sm ${ACCENT_MAP[department.accent]}`}
         >
           {department.number}
         </span>

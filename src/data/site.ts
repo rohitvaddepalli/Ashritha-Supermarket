@@ -128,7 +128,7 @@ export const HOME_HERO: HeroContent = {
     'Discover Ashritha Supermarket — welcoming neighbourhood stores, part of Ashritha Group.',
   primaryCta: { label: 'Find a store', href: '/stores/' },
   secondaryCta: { label: 'Explore departments', href: '/departments/' },
-  imageSrc: '/images/hero-market.jpg',
+  imageSrc: '/images/hero-market.webp',
   imageAlt:
     'Sunlit modern supermarket produce display with leafy greens, ripe tomatoes, mangoes, and natural wooden crates in a warm cream interior.',
   captionTitle: 'Calm, welcoming aisles',
@@ -202,7 +202,7 @@ export const SEASONAL_HIGHLIGHT = {
   summary:
     'Some of the best meals begin with simple pantry staples — warm golden lentils, fragrant curry leaves, bright citrus, and freshly cooked grains shared around the table.',
   cta: { label: 'Read our kitchen stories', href: '/experience/' },
-  imageSrc: '/images/story-lemon-rice.jpg',
+  imageSrc: '/images/story-lemon-rice.webp',
   imageAlt:
     'Golden South Indian lemon rice with roasted peanuts and curry leaves in a matte cream ceramic bowl.',
 } as const;
